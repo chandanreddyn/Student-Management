@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Student Management</h2>
+
+<!-- Add Student Form -->
+<form method="POST" class="row g-3 mb-4">
+  <div class="col-md-5">
+    <input type="text" name="full_name" class="form-control" placeholder="Full Name" required>
+  </div>
+  <div class="col-md-5">
+    <input type="email" name="email" class="form-control" placeholder="Email (optional)">
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-success w-100">Add Student</button>
+  </div>
+</form>
+
+<!-- Search -->
+<form method="GET" class="mb-3">
+  <div class="input-group">
+    <input type="text" name="search" class="form-control" placeholder="Search by name" value="{{ request.args.get('search','') }}">
+    <button class="btn btn-outline-primary" type="submit">Search</button>
+  </div>
+</form>
+
+<!-- Student Table -->
+<table class="table table-hover table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Full Name</th>
+      <th>Email</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for student in students %}
+    <tr>
+      <td>{{ student.id }}</td>
+      <td>{{ student.full_name }}</td>
+      <td>{{ student.email or "—" }}</td>
+      <td>
+        <a href="{{ url_for('edit', student_id=student.id) }}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="{{ url_for('delete', student_id=student.id) }}" class="btn btn-sm btn-danger">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+    {% if students|length == 0 %}
+    <tr><td colspan="4" class="text-center">No students found</td></tr>
+    {% endif %}
+  </tbody>
+</table>
+{% endblock %}

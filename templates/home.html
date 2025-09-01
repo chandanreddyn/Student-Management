@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="p-5 mb-4 bg-gradient rounded-3 text-white" 
+     style="background: linear-gradient(135deg, #0d6efd, #6610f2);">
+  <div class="container py-5 text-center">
+    <h1 class="display-4 fw-bold">Student Management System</h1>
+    <p class="lead">Easily manage student records with Add, Edit, Search & Delete options.</p>
+    <a href="{{ url_for('students') }}" class="btn btn-light btn-lg mt-3 shadow">
+      🚀 Get Started
+    </a>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div class="row text-center mb-5">
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">👩‍🎓 Add Students</h5>
+        <p class="card-text">Quickly register new students with their name and email address.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">🔍 Search Records</h5>
+        <p class="card-text">Find students instantly using the built-in search functionality.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title">⚡ Manage Data</h5>
+        <p class="card-text">Edit or delete student details easily with just one click.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Call to Action -->
+<div class="text-center">
+  <h3 class="fw-bold">Start managing your students now!</h3>
+  <a href="{{ url_for('students') }}" class="btn btn-primary btn-lg mt-3">Go to Student List</a>
+</div>
+
+{% endblock %}
